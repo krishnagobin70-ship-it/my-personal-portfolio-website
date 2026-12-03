@@ -11,7 +11,6 @@ Search the source for `PLACEHOLDER`, `YOUR_`, and `CONSULTATION_BOOKING_URL` aft
 - `YOUR SERVICE AREA`
 - `YOUR BUSINESS HOURS`
 - LinkedIn, Facebook, and Instagram profile URLs
-- Professional portrait
 
 ## Booking and forms
 
