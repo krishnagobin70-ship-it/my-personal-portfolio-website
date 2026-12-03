@@ -220,6 +220,9 @@ select { appearance: none; padding-right: 2.5rem; background-image: linear-gradi
 .post-visual.amber { background: linear-gradient(135deg, #9a5904, #e59a2a); }
 .post-visual.cyan { background: linear-gradient(135deg, #04647a, #0ea8c8); }
 .post-visual.violet { background: linear-gradient(135deg, #4f3fa9, #8465ef); }
+.post-visual.has-image { background: var(--navy-950); }
+.post-visual.has-image::before, .post-visual.has-image::after { display: none; }
+.post-visual.has-image img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center 46%; }
 .featured-copy { align-self: center; padding: clamp(1.5rem, 5vw, 3rem); color: #c8dbe5; }
 .featured-copy h2, .featured-copy a { color: white; }
 .post-meta { display: flex; flex-wrap: wrap; gap: .45rem .9rem; color: var(--muted); font-size: .78rem; }
