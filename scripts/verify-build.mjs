@@ -42,7 +42,7 @@ for (const file of htmlFiles) {
   }
 }
 
-for (const required of ['index.html','404.html','robots.txt','sitemap.xml','favicon.svg','og-image.svg']) {
+for (const required of ['index.html','404.html','robots.txt','sitemap.xml','digital-madhu-logo.png','og-image.svg']) {
   if (!existsSync(join(rootPath, required))) errors.push(`missing required output: ${required}`);
 }
 

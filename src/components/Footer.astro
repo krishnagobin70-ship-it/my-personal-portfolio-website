@@ -11,7 +11,7 @@ const configuredSocials = Object.entries(siteConfig.socials).filter(([, value]) 
   </div>
   <div class="container footer-grid">
     <div class="footer-about">
-      <a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true">M</span><span><strong>{siteConfig.brand}</strong><small>{siteConfig.title}</small></span></a>
+      <a class="brand footer-brand" href="/"><span class="brand-logo" aria-hidden="true"><img src="/digital-madhu-logo.png" alt="" width="500" height="500" loading="lazy" /></span><span><strong>{siteConfig.brand}</strong><small>{siteConfig.title}</small></span></a>
       <p>{siteConfig.description}</p>
       {configuredSocials.length ? <div class="social-links">{configuredSocials.map(([name, url]) => <a href={url} target="_blank" rel="noopener noreferrer">{name}</a>)}</div> : <p class="placeholder-note">Social links: configuration placeholders</p>}
     </div>
