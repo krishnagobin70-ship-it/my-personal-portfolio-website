@@ -1,4 +1,4 @@
-# AI Marketing Expert Portfolio
+# Digital Madhu — AI Marketing Expert Portfolio
 
 A complete, conversion-focused portfolio website for an AI Marketing Expert serving small and medium-sized businesses. The site is built with Astro and TypeScript and generates fast, static HTML for every route.
 

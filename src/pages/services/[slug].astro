@@ -5,6 +5,7 @@ import BookingCTA from '@/components/BookingCTA.astro';
 import Icon from '@/components/Icon.astro';
 import FAQ from '@/components/FAQ.astro';
 import { services, type Service } from '@/data/services';
+import { siteConfig } from '@/config/site';
 
 export function getStaticPaths() { return services.map((service) => ({ params: { slug: service.slug }, props: { service } })); }
 interface Props { service: Service; }
@@ -15,7 +16,7 @@ const breadcrumbSchema = { '@context':'https://schema.org','@type':'BreadcrumbLi
   {'@type':'ListItem',position:2,name:'Services',item:new URL('/services/', Astro.site)},
   {'@type':'ListItem',position:3,name:service.name,item:new URL(`/services/${service.slug}/`, Astro.site)},
 ]};
-const serviceSchema = { '@context':'https://schema.org','@type':'Service',name:service.name,description:service.metaDescription,provider:{'@type':'ProfessionalService',name:'Madhu AI Marketing'},areaServed:'YOUR SERVICE AREA' };
+const serviceSchema = { '@context':'https://schema.org','@type':'Service',name:service.name,description:service.metaDescription,provider:{'@type':'ProfessionalService',name:siteConfig.brand},areaServed:siteConfig.location };
 const faqSchema = { '@context':'https://schema.org','@type':'FAQPage',mainEntity:service.faqs.map((item)=>({'@type':'Question',name:item.question,acceptedAnswer:{'@type':'Answer',text:item.answer}})) };
 ---
 <BaseLayout title={service.metaTitle} description={service.metaDescription} structuredData={[breadcrumbSchema, serviceSchema, faqSchema]}>

@@ -5,7 +5,7 @@
  */
 export const siteConfig = {
   name: 'YOUR NAME', // PLACEHOLDER: replace with your full name
-  brand: 'Madhu AI Marketing', // PLACEHOLDER: confirm or replace brand name
+  brand: 'Digital Madhu',
   title: 'AI Marketing Expert',
   description:
     'Practical AI-powered digital marketing for small and medium-sized businesses that want more qualified leads, better conversions, and sustainable growth.',

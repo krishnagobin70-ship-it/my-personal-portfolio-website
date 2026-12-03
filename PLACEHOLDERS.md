@@ -5,7 +5,7 @@ Search the source for `PLACEHOLDER`, `YOUR_`, and `CONSULTATION_BOOKING_URL` aft
 ## Identity and contact
 
 - `YOUR NAME`
-- Confirm or replace `Madhu AI Marketing`
+- Confirm or replace `Digital Madhu`
 - `YOUR_EMAIL@example.com`
 - `YOUR_PHONE_OR_WHATSAPP`
 - `YOUR SERVICE AREA`
