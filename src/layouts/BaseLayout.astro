@@ -1,0 +1,43 @@
+---
+import '@/styles/global.css';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import ConsentBanner from '@/components/ConsentBanner.astro';
+import { siteConfig } from '@/config/site';
+interface Props {
+  title: string; description: string; image?: string; type?: 'website' | 'article';
+  noindex?: boolean; structuredData?: Record<string, unknown> | Record<string, unknown>[];
+}
+const { title, description, image = '/og-image.svg', type = 'website', noindex = false, structuredData = [] } = Astro.props;
+const pageTitle = title.includes(siteConfig.brand) ? title : `${title} | ${siteConfig.brand}`;
+const canonical = new URL(Astro.url.pathname, siteConfig.siteUrl).toString();
+const socialImage = new URL(image, siteConfig.siteUrl).toString();
+const baseSchema = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: siteConfig.brand, url: siteConfig.siteUrl, description: siteConfig.description },
+  { '@context': 'https://schema.org', '@type': ['Person', 'ProfessionalService'], name: siteConfig.name, alternateName: siteConfig.brand, jobTitle: siteConfig.title, url: siteConfig.siteUrl, description: siteConfig.description, email: siteConfig.email, areaServed: siteConfig.location },
+];
+const extraSchema = Array.isArray(structuredData) ? structuredData : [structuredData];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#081a2c" />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {siteConfig.integrations.searchConsoleVerification && <meta name="google-site-verification" content={siteConfig.integrations.searchConsoleVerification} />}
+    <meta property="og:type" content={type} /><meta property="og:title" content={pageTitle} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:image" content={socialImage} />
+    <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={pageTitle} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={socialImage} />
+    <script type="application/ld+json" set:html={JSON.stringify([...baseSchema, ...extraSchema])}></script>
+  </head>
+  <body>
+    <Header />
+    <main id="main-content"><slot /></main>
+    <Footer />
+    <ConsentBanner />
+  </body>
+</html>

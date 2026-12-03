@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { siteConfig } from '@/config/site';
+---
+<BaseLayout title="Privacy Policy" description={`Privacy policy for ${siteConfig.brand}, explaining how website enquiries, cookies, analytics, and personal information are handled.`}>
+  <Breadcrumbs items={[{label:'Home',href:'/'},{label:'Privacy Policy'}]} />
+  <section class="page-hero"><div class="narrow"><p class="eyebrow">Legal</p><h1>Privacy Policy</h1><p class="lead">Effective date: {siteConfig.legal.effectiveDate}</p><p class="placeholder-pill">LEGAL REVIEW REQUIRED BEFORE PUBLIC LAUNCH</p></div></section>
+  <article class="section narrow legal-content">
+    <p>This policy explains how {siteConfig.brand} (“we,” “us,” or “our”) may collect, use, and protect information when you visit this website, submit an enquiry, subscribe to updates, or book a consultation. Replace all business placeholders and obtain appropriate legal review for your location and services.</p>
+    <h2>Information we may collect</h2><p>Depending on the features you use, we may collect:</p><ul><li>Contact details such as your name, business name, email address, and phone number.</li><li>Information you voluntarily provide about your website, marketing goals, budget range, challenges, and message.</li><li>Basic technical information such as browser type, device type, referring page, and website interactions when optional analytics is enabled and permitted.</li><li>Booking information provided through a connected scheduling service.</li></ul>
+    <h2>How we may use information</h2><ul><li>To respond to enquiries and arrange consultations.</li><li>To understand your needs and provide relevant service information.</li><li>To operate, secure, and improve the website.</li><li>To send marketing emails only when you have requested them and the email platform is configured.</li><li>To meet legal, security, and record-keeping obligations.</li></ul>
+    <h2>Legal bases and consent</h2><p>The legal basis for processing depends on your location and the context. It may include your consent, steps requested before entering a contract, performance of a contract, legitimate interests, or legal obligations. Configure the site and policy for the laws that apply to your business.</p>
+    <h2>Forms and service providers</h2><p>This website is delivered with contact and newsletter integrations disabled. When you connect a form provider, email platform, booking calendar, analytics tool, CRM, or advertising technology, that provider may process information under its own privacy terms. List the actual providers here before enabling them.</p>
+    <h2>Cookies and analytics</h2><p>Essential storage may be used for site preferences and duplicate-submission protection. Non-essential analytics or advertising tools remain disabled until valid configuration values are added. When required, a consent notice appears before optional tracking is activated.</p>
+    <h2>Data retention and security</h2><p>Personal information should be retained only as long as reasonably necessary for the purposes described, legal obligations, and legitimate records. Reasonable safeguards should be used, but no internet transmission or storage method can be guaranteed completely secure. Define and document your actual retention schedule before launch.</p>
+    <h2>Your choices and rights</h2><p>Depending on your location, you may have rights to request access, correction, deletion, restriction, objection, or portability, and to withdraw consent. You may also unsubscribe from marketing email using the link in each message.</p>
+    <h2>International transfers</h2><p>Connected providers may process information in other countries. Review their locations and transfer safeguards and update this section based on the tools you actually use.</p>
+    <h2>Children’s privacy</h2><p>This website and its services are intended for business owners and professionals, not children. We do not knowingly seek personal information from children.</p>
+    <h2>Changes to this policy</h2><p>This policy may be updated as the website, services, or legal requirements change. The effective date above should be revised when material changes are made.</p>
+    <h2>Contact</h2><p>Questions or requests about privacy can be sent to <strong>{siteConfig.email}</strong>. Replace this email placeholder with a monitored privacy contact before launch.</p>
+  </article>
+</BaseLayout>

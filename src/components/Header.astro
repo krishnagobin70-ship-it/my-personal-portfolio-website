@@ -1,0 +1,48 @@
+---
+import { siteConfig } from '@/config/site';
+import { services } from '@/data/services';
+import BookingCTA from './BookingCTA.astro';
+const path = Astro.url.pathname;
+const active = (href: string) => href === '/' ? path === '/' : path.startsWith(href);
+---
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label={`${siteConfig.brand} home`}>
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span><strong>{siteConfig.brand}</strong><small>{siteConfig.title}</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+      <span class="sr-only">Open navigation</span><span></span><span></span><span></span>
+    </button>
+    <nav id="primary-navigation" class="primary-nav" aria-label="Primary navigation">
+      <a href="/" aria-current={active('/') ? 'page' : undefined}>Home</a>
+      <a href="/about/" aria-current={active('/about/') ? 'page' : undefined}>About Me</a>
+      <details class="nav-dropdown" open={false}>
+        <summary aria-current={active('/services/') ? 'page' : undefined}>Services <span aria-hidden="true">⌄</span></summary>
+        <div class="dropdown-panel">
+          <a href="/services/">All Services</a>
+          {services.map((service) => <a href={`/services/${service.slug}/`}>{service.shortName}</a>)}
+        </div>
+      </details>
+      <a href="/blog/" aria-current={active('/blog/') ? 'page' : undefined}>Blog</a>
+      <a href="/contact/" aria-current={active('/contact/') ? 'page' : undefined}>Contact</a>
+      <BookingCTA class="nav-cta" />
+    </nav>
+  </div>
+</header>
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const toggle = header?.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = header?.querySelector<HTMLElement>('.primary-nav');
+  const closeMenu = () => { toggle?.setAttribute('aria-expanded', 'false'); nav?.removeAttribute('data-open'); document.body.classList.remove('menu-open'); };
+  toggle?.addEventListener('click', () => {
+    const next = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(next));
+    nav?.toggleAttribute('data-open', next);
+    document.body.classList.toggle('menu-open', next);
+  });
+  nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMenu(); });
+  window.addEventListener('resize', () => { if (window.innerWidth > 900) closeMenu(); }, { passive: true });
+</script>

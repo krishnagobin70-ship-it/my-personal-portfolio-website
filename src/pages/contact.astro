@@ -1,0 +1,88 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import BookingCTA from '@/components/BookingCTA.astro';
+import FAQ from '@/components/FAQ.astro';
+import { siteConfig } from '@/config/site';
+import { services } from '@/data/services';
+const contactFaqs = [
+  { question: 'Is the consultation really free?', answer: 'Yes. The initial consultation is a no-cost working conversation to understand your business, identify meaningful opportunities, and outline practical next steps. There is no obligation to continue.' },
+  { question: 'What should I prepare?', answer: 'Bring your main growth goal, current marketing challenges, website or campaign links, and any useful performance context. Exact reports are helpful but not required.' },
+  { question: 'Can we meet remotely?', answer: 'Remote meeting availability and supported time zones should be confirmed when the real booking link and service area are configured.' },
+  { question: 'When will I receive a response?', answer: 'Replace the business-hours placeholder with your real response expectation. The connected form provider can also send an automatic acknowledgement once configured.' },
+];
+const endpoint = siteConfig.integrations.contactFormEndpoint;
+---
+<BaseLayout title="Contact and Free Marketing Consultation" description="Book a free consultation or send an enquiry about AI-powered digital marketing, Meta Ads, email, SEO, lead generation, and conversion-focused websites.">
+  <Breadcrumbs items={[{label:'Home',href:'/'},{label:'Contact'}]} />
+  <section class="page-hero"><div class="container page-hero-grid"><div><p class="eyebrow">Let’s talk about your growth goals</p><h1>Get a practical perspective on your next marketing move.</h1><p class="lead">Tell me what you are working toward and where marketing feels stuck. I will use the conversation to identify opportunities and shape useful next steps.</p></div><aside class="hero-aside"><h2>Prefer to book directly?</h2><p class="muted">Use the consultation area below. A real scheduling link can be added from one central configuration file.</p><a class="button button-secondary" href="#booking">View Booking Options</a></aside></div></section>
+  <section class="section"><div class="container contact-layout">
+    <div>
+      <div class="section-heading"><p class="eyebrow">Send an enquiry</p><h2>Share a little about your business.</h2><p>Required fields are marked with an asterisk. Your information is used only to respond to this enquiry.</p></div>
+      <form class="contact-form" data-contact-form data-endpoint={endpoint} novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="full-name">Full name *</label><input id="full-name" name="fullName" type="text" autocomplete="name" required minlength="2" aria-describedby="full-name-error" /><span class="field-error" id="full-name-error"></span></div>
+          <div class="field"><label for="business-name">Business name *</label><input id="business-name" name="businessName" type="text" autocomplete="organization" required minlength="2" aria-describedby="business-name-error" /><span class="field-error" id="business-name-error"></span></div>
+          <div class="field"><label for="email">Email address *</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" /><span class="field-error" id="email-error"></span></div>
+          <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-error" /><span class="field-error" id="phone-error"></span></div>
+          <div class="field"><label for="website">Website URL</label><input id="website" name="website" type="url" inputmode="url" placeholder="https://" aria-describedby="website-error" /><span class="field-error" id="website-error"></span></div>
+          <div class="field"><label for="service">Service of interest *</label><select id="service" name="service" required aria-describedby="service-error"><option value="">Select a service</option>{services.map((service)=><option value={service.slug}>{service.name}</option>)}<option value="not-sure">Not sure yet</option></select><span class="field-error" id="service-error"></span></div>
+          <div class="field full"><label for="challenge">Primary marketing challenge *</label><textarea id="challenge" name="challenge" required minlength="20" aria-describedby="challenge-error" placeholder="What would you most like to improve?"></textarea><span class="field-error" id="challenge-error"></span></div>
+          <div class="field full"><label for="budget">Estimated monthly marketing budget *</label><select id="budget" name="budget" required aria-describedby="budget-error"><option value="">Select a range</option><option>Still planning</option><option>Under 500 (currency to confirm)</option><option>500–1,500 (currency to confirm)</option><option>1,500–5,000 (currency to confirm)</option><option>5,000+ (currency to confirm)</option><option>Prefer to discuss</option></select><span class="field-error" id="budget-error"></span></div>
+          <div class="field full"><label for="message">Anything else I should know?</label><textarea id="message" name="message" aria-describedby="message-error" placeholder="Add context, timing, or questions here."></textarea><span class="field-error" id="message-error"></span></div>
+          <div class="field full checkbox-field"><input id="consent" name="consent" type="checkbox" required aria-describedby="consent-error" /><div><label for="consent">I agree that my information may be used to respond to this enquiry. *</label><span class="field-error" id="consent-error"></span></div></div>
+        </div>
+        <div class="form-status" role="status" aria-live="polite"></div>
+        {!endpoint && <p class="setup-note"><strong>Setup required:</strong> this form is not connected to a submission service yet. No information will be sent until an endpoint is configured.</p>}
+        <button class="button button-primary" type="submit">Send My Enquiry</button>
+      </form>
+    </div>
+    <aside class="contact-aside">
+      <div class="contact-card"><h2>Contact details</h2><dl><div><dt>Email</dt><dd>{siteConfig.email}</dd></div><div><dt>Phone or WhatsApp</dt><dd>{siteConfig.phone}</dd></div><div><dt>Location / service area</dt><dd>{siteConfig.location}</dd></div><div><dt>Business hours</dt><dd>{siteConfig.businessHours}</dd></div></dl></div>
+      <div class="contact-card"><h2>Social media</h2><p class="muted">LINKEDIN, FACEBOOK, AND INSTAGRAM URL PLACEHOLDERS — add real profiles in <code>src/config/site.ts</code>.</p></div>
+      <div class="contact-card"><h2>What happens next?</h2><ol style="padding-left:1.2rem"><li>Your enquiry is reviewed.</li><li>You receive a response or booking option.</li><li>We use the consultation to shape a practical plan.</li></ol></div>
+    </aside>
+  </div></section>
+  <section id="booking" class="section surface"><div class="container booking-area"><p class="eyebrow">Free consultation booking</p><h2>Choose a convenient time to discuss your business.</h2><p>The scheduler link has not been supplied yet. All consultation buttons currently lead here so there are no broken external links.</p><span class="config-key">{siteConfig.booking.configurationKey}</span><br /><BookingCTA label="Book a Free Consultation Call" /></div></section>
+  <section class="section"><div class="narrow"><div class="section-heading"><p class="eyebrow">Contact questions</p><h2>Before you reach out.</h2></div><FAQ items={contactFaqs} /></div></section>
+</BaseLayout>
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  const status = form?.querySelector<HTMLElement>('.form-status');
+  const fields = [...(form?.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('input, textarea, select') || [])];
+  let submitting = false;
+  const errorFor = (field: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement) => document.getElementById(`${field.id}-error`);
+  const messageFor = (field: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement) => {
+    if (field.validity.valueMissing) return field.type === 'checkbox' ? 'Please confirm consent before submitting.' : 'Please complete this field.';
+    if (field.validity.typeMismatch) return field.type === 'email' ? 'Enter a valid email address.' : 'Enter a complete URL beginning with http:// or https://.';
+    if (field.validity.tooShort) return `Please use at least ${(field as HTMLInputElement | HTMLTextAreaElement).minLength} characters.`;
+    return 'Please check this value.';
+  };
+  const validate = (field: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement) => {
+    const error = errorFor(field); const valid = field.validity.valid;
+    field.setAttribute('aria-invalid', String(!valid)); if (error) error.textContent = valid ? '' : messageFor(field); return valid;
+  };
+  fields.forEach((field) => { field.addEventListener('blur', () => validate(field)); field.addEventListener('input', () => { if (field.getAttribute('aria-invalid') === 'true') validate(field); }); });
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault(); if (submitting) return;
+    const valid = fields.map(validate).every(Boolean);
+    if (!valid) { status!.textContent = 'Please correct the highlighted fields and try again.'; fields.find((field) => !field.validity.valid)?.focus(); return; }
+    const endpoint = form.dataset.endpoint;
+    if (!endpoint) { status!.textContent = 'The form is ready but not connected yet. Please add a contact-form endpoint in the site configuration before accepting submissions.'; return; }
+    const data = Object.fromEntries(new FormData(form).entries());
+    const fingerprint = JSON.stringify({ email: data.email, challenge: data.challenge });
+    const last = JSON.parse(localStorage.getItem('last-contact-submission') || 'null');
+    if (last?.fingerprint === fingerprint && Date.now() - last.time < 120000) { status!.textContent = 'This enquiry was already submitted recently. Please wait before sending it again.'; return; }
+    submitting = true; const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (button) { button.disabled = true; button.textContent = 'Sending…'; }
+    status!.textContent = 'Sending your enquiry…';
+    try {
+      const response = await fetch(endpoint, { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(data) });
+      if (!response.ok) throw new Error('Submission failed');
+      localStorage.setItem('last-contact-submission', JSON.stringify({ fingerprint, time: Date.now() }));
+      form.reset(); fields.forEach((field) => { field.removeAttribute('aria-invalid'); const error = errorFor(field); if (error) error.textContent = ''; });
+      status!.textContent = 'Thank you. Your enquiry has been sent successfully. I will respond using the contact details you provided.';
+    } catch { status!.textContent = 'Your enquiry could not be sent. Please try again later or use the direct contact details on this page.'; }
+    finally { submitting = false; if (button) { button.disabled = false; button.textContent = 'Send My Enquiry'; } }
+  });
+</script>

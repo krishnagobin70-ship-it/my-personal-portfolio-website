@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { siteConfig } from '@/config/site';
+---
+<BaseLayout title="Terms and Conditions" description={`Terms and conditions governing use of the ${siteConfig.brand} website and its informational marketing content.`}>
+  <Breadcrumbs items={[{label:'Home',href:'/'},{label:'Terms and Conditions'}]} />
+  <section class="page-hero"><div class="narrow"><p class="eyebrow">Legal</p><h1>Terms and Conditions</h1><p class="lead">Effective date: {siteConfig.legal.effectiveDate}</p><p class="placeholder-pill">LEGAL REVIEW REQUIRED BEFORE PUBLIC LAUNCH</p></div></section>
+  <article class="section narrow legal-content">
+    <p>These terms govern your use of the {siteConfig.brand} website. By using the website, you agree to these terms. These draft terms are a starting template only and should be reviewed for the laws, entity, location, and services that apply to your business.</p>
+    <h2>Website information</h2><p>The website provides general information about digital marketing services and educational topics. Content is not legal, financial, tax, or other regulated professional advice. A consultation does not create a client relationship unless a separate written service agreement is signed.</p>
+    <h2>No guaranteed outcomes</h2><p>Marketing outcomes depend on factors including the market, offer, competition, budget, customer behavior, sales follow-up, platform changes, and implementation. We do not guarantee specific leads, sales, revenue, advertising returns, search rankings, or other results.</p>
+    <h2>Acceptable use</h2><p>You agree not to misuse the website, attempt unauthorized access, interfere with its operation, introduce malicious code, use automated systems in a way that burdens the service, or use the content for unlawful purposes.</p>
+    <h2>Intellectual property</h2><p>Unless otherwise stated, the website design, original copy, graphics, and educational content are owned by or licensed to {siteConfig.brand}. You may view and share links for personal or internal business use. You may not reproduce, sell, republish, or create derivative commercial works without written permission.</p>
+    <h2>Third-party links and services</h2><p>The website may link to scheduling, email, social media, analytics, or other third-party services. We do not control their availability, content, security, or privacy practices. Use of those services is subject to their terms.</p>
+    <h2>User submissions</h2><p>You are responsible for ensuring that information submitted through forms is accurate and that you have the right to provide it. Do not submit sensitive personal information, passwords, payment details, or confidential data through a general enquiry form.</p>
+    <h2>Availability and changes</h2><p>We may change, suspend, or remove website content and features without notice. We aim to keep information accurate but do not warrant that the website will always be available, complete, current, or error-free.</p>
+    <h2>Limitation of liability</h2><p>To the maximum extent permitted by applicable law, {siteConfig.brand} will not be liable for indirect, incidental, special, consequential, or business losses arising from use of or reliance on this website. Applicable law may limit or prohibit some exclusions.</p>
+    <h2>Indemnity</h2><p>Where permitted by law, you agree to be responsible for losses arising from your unlawful misuse of the website or violation of these terms.</p>
+    <h2>Governing law</h2><p><strong>GOVERNING LAW AND JURISDICTION PLACEHOLDER:</strong> add the correct country, state, or province after legal review.</p>
+    <h2>Contact</h2><p>Questions about these terms can be sent to <strong>{siteConfig.email}</strong>. Replace this placeholder with a monitored business email.</p>
+  </article>
+</BaseLayout>

@@ -1,0 +1,33 @@
+---
+import { siteConfig } from '@/config/site';
+const endpoint = siteConfig.integrations.newsletterEndpoint;
+---
+<section class="newsletter-panel" aria-labelledby="newsletter-title">
+  <div><p class="eyebrow">Useful marketing, minus the noise</p><h2 id="newsletter-title">Get practical growth ideas in your inbox.</h2><p>Occasional guidance on AI, lead generation, conversion, and integrated digital marketing.</p></div>
+  <form class="newsletter-form" data-newsletter data-endpoint={endpoint} novalidate>
+    <label for="newsletter-email">Email address</label>
+    <div class="input-button"><input id="newsletter-email" name="email" type="email" autocomplete="email" required placeholder="you@business.com" /><button class="button button-primary" type="submit">Subscribe</button></div>
+    <p class="form-message" aria-live="polite"></p>
+    {!endpoint && <p class="setup-note">Newsletter signup is ready for integration. No address is stored until an email platform endpoint is configured.</p>}
+  </form>
+</section>
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-newsletter]').forEach((form) => {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const message = form.querySelector<HTMLElement>('.form-message');
+      const email = form.querySelector<HTMLInputElement>('input[type="email"]');
+      if (!email?.validity.valid) { if (message) message.textContent = 'Please enter a valid email address.'; email?.focus(); return; }
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) { if (message) message.textContent = 'Signup is not connected yet. Configure the newsletter endpoint to enable subscriptions.'; return; }
+      const button = form.querySelector<HTMLButtonElement>('button');
+      if (button) { button.disabled = true; button.textContent = 'Subscribing…'; }
+      try {
+        const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email.value }) });
+        if (!response.ok) throw new Error('Subscription failed');
+        form.reset(); if (message) message.textContent = 'Thank you. Please check your inbox for the next step.';
+      } catch { if (message) message.textContent = 'We could not subscribe you right now. Please try again later.'; }
+      finally { if (button) { button.disabled = false; button.textContent = 'Subscribe'; } }
+    });
+  });
+</script>

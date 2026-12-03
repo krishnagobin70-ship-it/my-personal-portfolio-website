@@ -1,0 +1,12 @@
+---
+import { siteConfig } from '@/config/site';
+interface Props { class?: string; label?: string; secondary?: boolean; }
+const { class: className = '', label = 'Book a Free Consultation Call', secondary = false } = Astro.props;
+const external = siteConfig.booking.external;
+---
+<a
+  class:list={['button', secondary ? 'button-secondary' : 'button-primary', className]}
+  href={siteConfig.booking.url}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+>{label}</a>

@@ -1,0 +1,26 @@
+---
+import { siteConfig } from '@/config/site';
+import { services } from '@/data/services';
+import BookingCTA from './BookingCTA.astro';
+const configuredSocials = Object.entries(siteConfig.socials).filter(([, value]) => value !== '#');
+---
+<footer class="site-footer">
+  <div class="container footer-cta">
+    <div><p class="eyebrow">Your next growth step</p><h2>Turn scattered marketing into a clearer plan.</h2><p>Bring your biggest marketing challenge. Leave with practical priorities.</p></div>
+    <BookingCTA />
+  </div>
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true">M</span><span><strong>{siteConfig.brand}</strong><small>{siteConfig.title}</small></span></a>
+      <p>{siteConfig.description}</p>
+      {configuredSocials.length ? <div class="social-links">{configuredSocials.map(([name, url]) => <a href={url} target="_blank" rel="noopener noreferrer">{name}</a>)}</div> : <p class="placeholder-note">Social links: configuration placeholders</p>}
+    </div>
+    <div><h3>Explore</h3><ul><li><a href="/about/">About Me</a></li><li><a href="/services/">Services</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+    <div><h3>Services</h3><ul>{services.map((service) => <li><a href={`/services/${service.slug}/`}>{service.shortName}</a></li>)}</ul></div>
+    <div><h3>Contact</h3><ul class="contact-list"><li>{siteConfig.email}</li><li>{siteConfig.phone}</li><li>{siteConfig.location}</li></ul><a href="/contact/">View contact options</a></div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© {new Date().getFullYear()} {siteConfig.brand}. All rights reserved.</p>
+    <div><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-and-conditions/">Terms and Conditions</a></div>
+  </div>
+</footer>

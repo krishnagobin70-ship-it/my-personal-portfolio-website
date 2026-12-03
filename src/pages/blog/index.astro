@@ -1,0 +1,52 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import BookingCTA from '@/components/BookingCTA.astro';
+import Icon from '@/components/Icon.astro';
+import Newsletter from '@/components/Newsletter.astro';
+import { blogPosts, blogCategories } from '@/data/blog';
+const featured = blogPosts.find((post) => post.featured) || blogPosts[0];
+const remaining = blogPosts.filter((post) => post.slug !== featured.slug);
+---
+<BaseLayout title="AI Marketing Insights for Growing Businesses" description="Practical articles on AI marketing, qualified lead generation, Meta Ads, email automation, SEO, landing pages, and integrated strategy.">
+  <Breadcrumbs items={[{label:'Home',href:'/'},{label:'Blog'}]} />
+  <section class="page-hero"><div class="container page-hero-grid"><div><p class="eyebrow">Insights</p><h1>Practical marketing ideas for growing businesses.</h1><p class="lead">Clear guidance on using AI, channels, conversion, and customer journeys to build more effective marketing—without the unnecessary jargon.</p></div><aside class="hero-aside"><h2>Need advice for your business?</h2><p class="muted">Articles offer a starting point. A consultation turns the ideas into priorities for your situation.</p><BookingCTA /></aside></div></section>
+  <section class="section" data-blog-listing>
+    <div class="container">
+      <article class="featured-post" data-featured data-category={featured.category} data-search={`${featured.title} ${featured.excerpt} ${featured.category}`.toLowerCase()}>
+        <div class:list={['post-visual', featured.color]}><Icon name={featured.icon} size={80} /></div>
+        <div class="featured-copy"><p class="eyebrow">Featured · {featured.category}</p><h2><a href={`/blog/${featured.slug}/`}>{featured.title}</a></h2><p>{featured.excerpt}</p><div class="post-meta"><span>{featured.displayDate}</span><span>{featured.readingTime}</span><span>By {featured.author}</span></div></div>
+      </article>
+      <div class="blog-toolbar"><div class="search-field"><label for="blog-search">Search articles</label><input id="blog-search" type="search" placeholder="Search by topic or keyword" /></div><div><span class="sr-only" id="filter-label">Filter by category</span><div class="category-filters" aria-labelledby="filter-label">{blogCategories.map((category, index) => <button class="filter-button" type="button" data-category={category} aria-pressed={index === 0 ? 'true':'false'}>{category}</button>)}</div></div></div>
+      <div class="blog-grid" data-post-grid>{remaining.map((post, index) => <article class="post-card" data-post data-index={index} data-category={post.category} data-search={`${post.title} ${post.excerpt} ${post.category}`.toLowerCase()}><div class:list={['post-visual',post.color]}><Icon name={post.icon} size={56} /></div><div class="post-card-content"><div class="post-meta"><span>{post.category}</span><span>{post.displayDate}</span></div><h2><a href={`/blog/${post.slug}/`}>{post.title}</a></h2><p>{post.excerpt}</p><a class="text-link" href={`/blog/${post.slug}/`}>Read article</a></div></article>)}</div>
+      <p class="no-results" data-no-results hidden>No articles match that search. Try a different keyword or category.</p>
+      <div class="load-more-wrap"><button class="button button-secondary" type="button" data-load-more>Load More Articles</button></div>
+    </div>
+  </section>
+  <section class="section surface"><div class="container"><Newsletter /></div></section>
+  <section class="section"><div class="narrow" style="text-align:center"><p class="eyebrow">Turn insight into action</p><h2>Get a plan tailored to your business.</h2><p class="muted">Book a free consultation to identify your strongest marketing opportunities.</p><BookingCTA /></div></section>
+</BaseLayout>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-blog-listing]');
+  const search = root?.querySelector<HTMLInputElement>('#blog-search');
+  const buttons = [...(root?.querySelectorAll<HTMLButtonElement>('[data-category]') || [])].filter((el) => el.classList.contains('filter-button'));
+  const posts = [...(root?.querySelectorAll<HTMLElement>('[data-post]') || [])];
+  const featured = root?.querySelector<HTMLElement>('[data-featured]');
+  const loadMore = root?.querySelector<HTMLButtonElement>('[data-load-more]');
+  const noResults = root?.querySelector<HTMLElement>('[data-no-results]');
+  let active = 'All'; let limit = 6;
+  const update = () => {
+    const term = search?.value.trim().toLowerCase() || '';
+    let shown = 0; let matches = 0;
+    const filter = (card: HTMLElement) => (active === 'All' || card.dataset.category === active) && (card.dataset.search || '').includes(term);
+    if (featured) featured.hidden = !filter(featured);
+    posts.forEach((post) => { const match = filter(post); if (match) matches += 1; post.hidden = !match || shown >= limit; if (match && shown < limit) shown += 1; });
+    const totalMatches = matches + (featured && filter(featured) ? 1 : 0);
+    if (noResults) noResults.hidden = totalMatches > 0;
+    if (loadMore) loadMore.hidden = matches <= limit;
+  };
+  buttons.forEach((button) => button.addEventListener('click', () => { active = button.dataset.category || 'All'; limit = 6; buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button))); update(); }));
+  search?.addEventListener('input', () => { limit = 6; update(); });
+  loadMore?.addEventListener('click', () => { limit += 6; update(); });
+  update();
+</script>

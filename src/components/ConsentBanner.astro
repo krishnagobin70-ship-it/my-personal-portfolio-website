@@ -1,0 +1,20 @@
+---
+import { siteConfig } from '@/config/site';
+const trackingEnabled = Boolean(siteConfig.integrations.analyticsId || siteConfig.integrations.metaPixelId);
+---
+{trackingEnabled && (
+  <div class="consent-banner" data-consent-banner role="dialog" aria-label="Cookie preferences" hidden>
+    <p><strong>Your privacy choices</strong><br />Optional analytics help improve this website. They run only with your consent.</p>
+    <div><button class="button button-secondary" type="button" data-consent="reject">Reject optional</button><button class="button button-primary" type="button" data-consent="accept">Accept optional</button></div>
+  </div>
+)}
+{trackingEnabled && <script>
+  const banner = document.querySelector<HTMLElement>('[data-consent-banner]');
+  const saved = localStorage.getItem('marketing-consent');
+  if (banner && !saved) banner.hidden = false;
+  banner?.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach((button) => button.addEventListener('click', () => {
+    localStorage.setItem('marketing-consent', button.dataset.consent || 'reject');
+    if (banner) banner.hidden = true;
+    if (button.dataset.consent === 'accept') window.dispatchEvent(new CustomEvent('optional-tracking-consent'));
+  }));
+</script>}
