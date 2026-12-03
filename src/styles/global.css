@@ -97,6 +97,8 @@ ul, ol { margin: 0; padding: 0; }
 .hero h1 .accent { color: var(--blue); }
 .hero-copy > p:not(.eyebrow):not(.trust-line) { max-width: 43rem; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.22rem); }
 .hero .button-row { margin-top: 1.7rem; }
+.hero-portrait-visual { position: relative; width: min(100%, 34rem); aspect-ratio: 4 / 5; margin: 0; justify-self: end; overflow: hidden; background: var(--navy-950); border: 1px solid #1d4057; border-radius: 2rem; box-shadow: 0 35px 80px rgba(7, 31, 50, .25); transform: rotate(1deg); }
+.hero-portrait-visual img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 43%; }
 .dashboard-visual { position: relative; min-height: 30rem; padding: 1.1rem; overflow: hidden; background: var(--navy-950); border: 1px solid #1d4057; border-radius: 2rem; box-shadow: 0 35px 80px rgba(7, 31, 50, .25); transform: rotate(1deg); }
 .dashboard-visual::before { position: absolute; inset: -7rem -4rem auto auto; width: 20rem; height: 20rem; content: ''; background: rgba(17, 103, 232, .5); border-radius: 50%; filter: blur(55px); }
 .dash-top { position: relative; display: flex; align-items: center; justify-content: space-between; padding: .5rem .4rem 1rem; color: #d8e6ee; }
@@ -335,6 +337,7 @@ select { appearance: none; padding-right: 2.5rem; background-image: linear-gradi
   .dropdown-panel { position: static; width: auto; margin: .4rem 0; box-shadow: none; }
   .hero-grid, .page-hero-grid, .value-grid, .split, .consultation-panel, .featured-post, .newsletter-panel, .contact-layout { grid-template-columns: 1fr; }
   .hero-copy { max-width: 47rem; }
+  .hero-portrait-visual { width: min(100%, 38rem); margin-inline: auto; justify-self: center; }
   .dashboard-visual { width: min(100%, 38rem); min-height: 28rem; margin-inline: auto; }
   .floating-note { right: .5rem; }
   .logo-strip { grid-template-columns: repeat(2, 1fr); }
@@ -353,6 +356,7 @@ select { appearance: none; padding-right: 2.5rem; background-image: linear-gradi
   .brand small { font-size: .67rem; }
   .hero { padding-top: 3.3rem; }
   .hero-grid { gap: 3rem; }
+  .hero-portrait-visual { border-radius: 1.3rem; transform: none; }
   .dashboard-visual { min-height: 24rem; padding: .75rem; border-radius: 1.3rem; }
   .dash-grid { grid-template-columns: 1fr 1fr; }
   .dash-chart { grid-column: 1 / -1; grid-row: auto; min-height: 10rem; }
