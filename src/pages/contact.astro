@@ -9,9 +9,11 @@ const contactFaqs = [
   { question: 'Is the consultation really free?', answer: 'Yes. The initial consultation is a no-cost working conversation to understand your business, identify meaningful opportunities, and outline practical next steps. There is no obligation to continue.' },
   { question: 'What should I prepare?', answer: 'Bring your main growth goal, current marketing challenges, website or campaign links, and any useful performance context. Exact reports are helpful but not required.' },
   { question: 'Can we meet remotely?', answer: 'Remote meeting availability and supported time zones should be confirmed when the real booking link and service area are configured.' },
-  { question: 'When will I receive a response?', answer: 'Replace the business-hours placeholder with your real response expectation. The connected form provider can also send an automatic acknowledgement once configured.' },
+  { question: 'When will I receive a response?', answer: `Your enquiry is delivered to ${siteConfig.email}. I will respond using the contact details you provide as soon as availability allows.` },
 ];
 const endpoint = siteConfig.integrations.contactFormEndpoint;
+const formAction = endpoint.replace('/ajax/', '/');
+const returnUrl = `${siteConfig.siteUrl}/contact/?submitted=true#contact-form`;
 ---
 <BaseLayout title="Contact and Free Marketing Consultation" description="Book a free consultation or send an enquiry about AI-powered digital marketing, Meta Ads, email, SEO, lead generation, and conversion-focused websites.">
   <Breadcrumbs items={[{label:'Home',href:'/'},{label:'Contact'}]} />
@@ -19,7 +21,12 @@ const endpoint = siteConfig.integrations.contactFormEndpoint;
   <section class="section"><div class="container contact-layout">
     <div>
       <div class="section-heading"><p class="eyebrow">Send an enquiry</p><h2>Share a little about your business.</h2><p>Required fields are marked with an asterisk. Your information is used only to respond to this enquiry.</p></div>
-      <form class="contact-form" data-contact-form data-endpoint={endpoint} novalidate>
+      <form id="contact-form" class="contact-form" action={formAction} method="POST" data-contact-form data-endpoint={endpoint} novalidate>
+        <input type="hidden" name="_subject" value="New website enquiry — Digital Madhu" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_next" value={returnUrl} />
+        <input type="hidden" name="_url" value={`${siteConfig.siteUrl}/contact/`} />
+        <input class="honeypot" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <div class="form-grid">
           <div class="field"><label for="full-name">Full name *</label><input id="full-name" name="fullName" type="text" autocomplete="name" required minlength="2" aria-describedby="full-name-error" /><span class="field-error" id="full-name-error"></span></div>
           <div class="field"><label for="business-name">Business name *</label><input id="business-name" name="businessName" type="text" autocomplete="organization" required minlength="2" aria-describedby="business-name-error" /><span class="field-error" id="business-name-error"></span></div>
@@ -49,7 +56,7 @@ const endpoint = siteConfig.integrations.contactFormEndpoint;
 <script>
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
   const status = form?.querySelector<HTMLElement>('.form-status');
-  const fields = [...(form?.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('input, textarea, select') || [])];
+  const fields = [...(form?.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('input:not([type="hidden"]):not(.honeypot), textarea, select') || [])];
   let submitting = false;
   const errorFor = (field: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement) => document.getElementById(`${field.id}-error`);
   const messageFor = (field: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement) => {
@@ -78,7 +85,8 @@ const endpoint = siteConfig.integrations.contactFormEndpoint;
     status!.textContent = 'Sending your enquiry…';
     try {
       const response = await fetch(endpoint, { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(data) });
-      if (!response.ok) throw new Error('Submission failed');
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.success === 'false' || result?.success === false) throw new Error(result?.message || 'Submission failed');
       localStorage.setItem('last-contact-submission', JSON.stringify({ fingerprint, time: Date.now() }));
       form.reset(); fields.forEach((field) => { field.removeAttribute('aria-invalid'); const error = errorFor(field); if (error) error.textContent = ''; });
       status!.textContent = 'Thank you. Your enquiry has been sent successfully. I will respond using the contact details you provided.';

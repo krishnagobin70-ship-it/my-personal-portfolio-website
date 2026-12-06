@@ -41,15 +41,14 @@ For a larger editorial workflow, migrate this array to Astro Content Collections
 
 ## Connect the contact form
 
-The form intentionally does not send data until a real endpoint is configured.
+The contact form is connected to FormSubmit and forwards enquiries to the email configured in `siteConfig.email`.
 
-1. Choose a form provider that accepts JSON POST requests (for example Formspree, Basin, or a serverless endpoint you control).
-2. Add the HTTPS endpoint to `siteConfig.integrations.contactFormEndpoint` in `src/config/site.ts`.
-3. Confirm the provider accepts the fields emitted by `src/pages/contact.astro`.
-4. Configure spam protection, recipient notifications, retention, and privacy settings in the provider.
-5. Submit a real test, confirm the success and failure paths, and update the Privacy Policy with the provider name.
+1. The endpoint is stored in `siteConfig.integrations.contactFormEndpoint` in `src/config/site.ts`.
+2. After the first submission, FormSubmit sends a one-time activation email to the recipient address. Open that message and choose **Activate Form** before accepting visitor enquiries.
+3. Check the inbox and spam folder, then submit a real enquiry from the published Contact page to verify delivery.
+4. If the recipient changes, update both `siteConfig.email` and the FormSubmit endpoint, then activate the new address.
 
-The front-end layer includes browser validation, accessible errors, a loading state, a success message, failure handling, and a two-minute duplicate-submission guard. It does not include a fake backend.
+The front-end layer includes browser validation, accessible errors, a loading state, a success message, failure handling, a spam honeypot, and a two-minute duplicate-submission guard. FormSubmit provides the external email-delivery service.
 
 ## Connect newsletter signup
 

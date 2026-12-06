@@ -1,24 +1,6 @@
 {"message":"connected.","label":"vite","level":"info"}
 {"message":"Generated 0ms","label":"types","level":"info"}
 {"message":"connected.","label":"vite","level":"info"}
-{"message":" astro  v7.4.14 ready in 52 ms\n┃ Local    http://127.0.0.1:4321/","label":"SKIP_FORMAT","level":"info"}
+{"message":" astro  v7.4.14 ready in 54 ms\n┃ Local    http://127.0.0.1:4321/","label":"SKIP_FORMAT","level":"info"}
 {"message":"watching for file changes...","label":null,"level":"info"}
-{"message":"[200] /blog/practical-ai-marketing-small-business/ 16ms","label":null,"level":"info"}
-{"message":"[200] /contact/ 6ms","label":null,"level":"info"}
-{"message":"[200] /blog/practical-ai-marketing-small-business/ 2ms","label":null,"level":"info"}
-{"message":"[200] /about/ 11ms","label":null,"level":"info"}
-{"message":"[200] /blog/ 12ms","label":null,"level":"info"}
-{"message":"[200] / 9ms","label":null,"level":"info"}
-{"message":"[200] /about/ 3ms","label":null,"level":"info"}
-{"message":"[200] /services/ 12ms","label":null,"level":"info"}
-{"message":"[200] /about/ 5ms","label":null,"level":"info"}
-{"message":"[200] /blog/ 4ms","label":null,"level":"info"}
-{"message":"[200] /contact/ 3ms","label":null,"level":"info"}
-{"message":"[200] / 3ms","label":null,"level":"info"}
-{"message":"[200] / 5ms","label":null,"level":"info"}
-{"message":"[200] / 5ms","label":null,"level":"info"}
-{"message":"/src/styles/global.css","label":"watch","level":"info"}
-{"message":"[200] /blog/practical-ai-marketing-small-business/ 49ms","label":null,"level":"info"}
-{"message":"[200] / 33ms","label":null,"level":"info"}
-{"message":"[200] / 1ms","label":null,"level":"info"}
-{"message":"[200] / 2ms","label":null,"level":"info"}
+{"message":"[200] /contact/ 16ms","label":null,"level":"info"}

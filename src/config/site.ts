@@ -10,7 +10,7 @@ export const siteConfig = {
   description:
     'Practical AI-powered digital marketing for small and medium-sized businesses that want more qualified leads, better conversions, and sustainable growth.',
   siteUrl: 'https://ai-marketing-expert-madhu.perkyknot32.chatgpt.site',
-  email: 'YOUR_EMAIL@example.com', // PLACEHOLDER
+  email: 'sh.shahmadhu@gmail.com',
   phone: 'YOUR_PHONE_OR_WHATSAPP', // PLACEHOLDER
   location: 'YOUR SERVICE AREA', // PLACEHOLDER
   businessHours: 'YOUR BUSINESS HOURS', // PLACEHOLDER
@@ -26,7 +26,8 @@ export const siteConfig = {
     instagram: '#', // PLACEHOLDER
   },
   integrations: {
-    contactFormEndpoint: '', // e.g. Formspree endpoint; blank keeps submissions disabled
+    // FormSubmit AJAX forwards validated contact-form submissions to the email above.
+    contactFormEndpoint: 'https://formsubmit.co/ajax/sh.shahmadhu@gmail.com',
     newsletterEndpoint: '', // email platform form endpoint; blank keeps submissions disabled
     analyticsId: '',
     searchConsoleVerification: '',
@@ -34,7 +35,7 @@ export const siteConfig = {
     crmWebhookUrl: '',
   },
   legal: {
-    effectiveDate: 'December 3, 2026',
+    effectiveDate: 'December 6, 2026',
   },
 } as const;
 
