@@ -14,7 +14,7 @@ Search the source for `PLACEHOLDER`, `YOUR_`, and `CONSULTATION_BOOKING_URL` aft
 ## Booking and forms
 
 - Replace `CONSULTATION_BOOKING_URL` with the real scheduler URL and set `external: true`
-- Activate FormSubmit from the one-time email sent to `krishna.gobin70@gmail.com`, then submit a live test enquiry
+- Confirm the Web3Forms delivery test reaches `krishna.gobin70@gmail.com`
 - Connect and test a newsletter endpoint
 - Define the currency used by the marketing budget ranges
 - Add a truthful response-time expectation
@@ -34,7 +34,7 @@ Search the source for `PLACEHOLDER`, `YOUR_`, and `CONSULTATION_BOOKING_URL` aft
 
 - Obtain legal review of Privacy Policy and Terms and Conditions
 - Add the correct business entity and governing law/jurisdiction
-- List any future email, analytics, CRM, booking, and advertising providers (FormSubmit is already listed)
+- List any future email, analytics, CRM, booking, and advertising providers (Web3Forms is already listed)
 - Define data retention and privacy-request procedures
 - Replace the Sites URL with a custom domain in `astro.config.mjs` and `src/config/site.ts`, if desired
 - Replace the social sharing image and favicon with final brand assets, if desired

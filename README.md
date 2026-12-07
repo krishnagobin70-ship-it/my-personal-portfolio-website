@@ -41,14 +41,14 @@ For a larger editorial workflow, migrate this array to Astro Content Collections
 
 ## Connect the contact form
 
-The contact form is connected to FormSubmit and forwards enquiries to the email configured in `siteConfig.email`.
+The contact form is connected to Web3Forms and forwards enquiries to the email associated with the configured access key.
 
-1. The endpoint is stored in `siteConfig.integrations.contactFormEndpoint` in `src/config/site.ts`.
-2. After the first submission, FormSubmit sends a one-time activation email to the recipient address. Open that message and choose **Activate Form** before accepting visitor enquiries.
-3. Check the inbox and spam folder, then submit a real enquiry from the published Contact page to verify delivery.
-4. If the recipient changes, update both `siteConfig.email` and the FormSubmit endpoint, then activate the new address.
+1. The endpoint and public access key are stored under `siteConfig.integrations` in `src/config/site.ts`.
+2. If the recipient changes, create a new Web3Forms form/access key for the new address and update `contactFormAccessKey`.
+3. Submit a real enquiry from the published Contact page and confirm the notification email arrives.
+4. Review domain restrictions and spam controls in the Web3Forms dashboard before a public launch.
 
-The front-end layer includes browser validation, accessible errors, a loading state, a success message, failure handling, a spam honeypot, and a two-minute duplicate-submission guard. FormSubmit provides the external email-delivery service.
+The front-end layer includes browser validation, accessible errors, a loading state, a success message, provider error details, a spam honeypot, and a two-minute duplicate-submission guard. Web3Forms provides the external email-delivery service.
 
 ## Connect newsletter signup
 

@@ -26,8 +26,9 @@ export const siteConfig = {
     instagram: '#', // PLACEHOLDER
   },
   integrations: {
-    // FormSubmit AJAX forwards validated contact-form submissions to the email above.
-    contactFormEndpoint: 'https://formsubmit.co/ajax/krishna.gobin70@gmail.com',
+    // Web3Forms public access keys are designed to be used in browser-side forms.
+    contactFormEndpoint: 'https://api.web3forms.com/submit',
+    contactFormAccessKey: 'ad76b3c6-77f1-4e61-9a88-48dd3b76dd59',
     newsletterEndpoint: '', // email platform form endpoint; blank keeps submissions disabled
     analyticsId: '',
     searchConsoleVerification: '',
@@ -35,7 +36,7 @@ export const siteConfig = {
     crmWebhookUrl: '',
   },
   legal: {
-    effectiveDate: 'December 6, 2026',
+    effectiveDate: 'December 7, 2026',
   },
 } as const;
 
