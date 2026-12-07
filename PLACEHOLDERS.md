@@ -14,7 +14,7 @@ Search the source for `PLACEHOLDER`, `YOUR_`, and `CONSULTATION_BOOKING_URL` aft
 ## Booking and forms
 
 - Replace `CONSULTATION_BOOKING_URL` with the real scheduler URL and set `external: true`
-- Activate FormSubmit from the one-time email sent to `sh.shahmadhu@gmail.com`, then submit a live test enquiry
+- Activate FormSubmit from the one-time email sent to `krishna.gobin70@gmail.com`, then submit a live test enquiry
 - Connect and test a newsletter endpoint
 - Define the currency used by the marketing budget ranges
 - Add a truthful response-time expectation
