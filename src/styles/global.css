@@ -119,9 +119,6 @@ ul, ol { margin: 0; padding: 0; }
 .journey-flow span { padding: .65rem .35rem; color: #c9dbe5; background: rgba(17, 103, 232, .18); border: 1px solid rgba(93, 149, 230, .2); border-radius: .6rem; font-size: .72rem; text-align: center; }
 .floating-note { position: absolute; right: -1rem; bottom: 2rem; max-width: 11rem; padding: .85rem 1rem; color: var(--navy-950); background: white; border-radius: .9rem; box-shadow: var(--shadow); font-size: .78rem; font-weight: 800; transform: rotate(-3deg); }
 
-.logo-strip { display: grid; grid-template-columns: 1.2fr repeat(4, 1fr); gap: .7rem; align-items: center; padding: 1.2rem; border: 1px solid var(--line); border-radius: 1rem; background: white; }
-.logo-strip > span { color: var(--muted); font-size: .8rem; font-weight: 750; }
-.logo-placeholder { padding: .55rem; color: #738795; background: var(--surface); border: 1px dashed #b8cad5; border-radius: .5rem; font-size: .72rem; text-align: center; }
 .value-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 7vw, 6rem); align-items: start; }
 .value-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: .85rem; }
 .value-item { padding: 1.25rem; background: white; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
@@ -341,8 +338,6 @@ select { appearance: none; padding-right: 2.5rem; background-image: linear-gradi
   .hero-portrait-visual { width: min(100%, 38rem); margin-inline: auto; justify-self: center; }
   .dashboard-visual { width: min(100%, 38rem); min-height: 28rem; margin-inline: auto; }
   .floating-note { right: .5rem; }
-  .logo-strip { grid-template-columns: repeat(2, 1fr); }
-  .logo-strip > span { grid-column: 1 / -1; text-align: center; }
   .article-layout { grid-template-columns: 1fr; }
   .toc { position: static; }
   .footer-cta { align-items: flex-start; flex-direction: column; }
@@ -384,8 +379,6 @@ select { appearance: none; padding-right: 2.5rem; background-image: linear-gradi
   .button-row .button { width: 100%; }
   .dash-grid { grid-template-columns: 1fr; }
   .journey-card, .dash-chart { grid-column: auto; }
-  .logo-strip { grid-template-columns: 1fr; }
-  .logo-strip > span { grid-column: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
