@@ -64,7 +64,24 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
   </section>
 
   <section class="section surface">
-    <div class="container"><div class="section-heading"><p class="eyebrow">Social proof area</p><h2>Designed for real, permissioned client stories.</h2><p>These cards are intentionally labeled placeholders. Replace them with verified feedback before using testimonials as proof.</p></div><div class="testimonials-grid">{testimonials.map((item) => <article class="testimonial"><span class="placeholder-pill">Placeholder testimonial</span><blockquote>“{item.quote}”</blockquote><cite><strong>{item.name}</strong><br />{item.role}</cite></article>)}</div><div class="proof-grid"><div class="proof-placeholder">Verified client logos</div><div class="proof-placeholder">Relevant certifications</div><div class="proof-placeholder">Context-rich campaign results</div><div class="proof-placeholder">Permissioned case studies</div></div></div>
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Client testimonials</p>
+        <h2>What clients say about working with Digital Madhu.</h2>
+        <p>Real feedback from clients who wanted clearer strategy, stronger lead generation, and a more confident path forward.</p>
+      </div>
+      <div class="testimonials-grid">
+        {testimonials.map((item) => (
+          <figure class="testimonial">
+            <blockquote>“{item.quote}”</blockquote>
+            <figcaption class="testimonial-client">
+              <img src={item.image} alt={item.imageAlt} width={item.width} height={item.height} loading="lazy" />
+              <strong>{item.name}</strong>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
   </section>
 
   <section class="section"><div class="container consultation-panel"><div><p class="eyebrow">Your free consultation</p><h2>Leave with a clearer view of what to do next.</h2><p>We will look at your current situation, identify meaningful marketing opportunities, and shape a customized plan you can begin putting into action.</p><BookingCTA /></div><div class="consultation-points"><div><Icon name="search" /><span>I will analyze your business and current marketing.</span></div><div><Icon name="spark" /><span>I will identify important growth opportunities.</span></div><div><Icon name="compass" /><span>I will outline a customized digital marketing plan.</span></div><div><Icon name="bolt" /><span>You will receive practical ideas you can use immediately.</span></div></div></div></section>

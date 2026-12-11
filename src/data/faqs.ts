@@ -8,9 +8,22 @@ export const homeFaqs = [
   { question: 'Do you guarantee specific results?', answer: 'No. Marketing outcomes depend on many factors, including the offer, market, budget, competition, sales follow-up, and execution. I commit to transparent work, responsible testing, and continuous improvement—not unrealistic guarantees.' },
 ];
 
-// PLACEHOLDER CONTENT: replace with verified, permissioned client feedback before public use.
+// Client-provided testimonials and photographs.
 export const testimonials = [
-  { quote: 'Add a concise client quote describing the business challenge, the experience of working together, and the practical value created.', name: 'CLIENT NAME PLACEHOLDER', role: 'ROLE & BUSINESS PLACEHOLDER', placeholder: true },
-  { quote: 'Add a specific, authentic comment about clearer strategy, stronger execution, better-qualified conversations, or saved time.', name: 'CLIENT NAME PLACEHOLDER', role: 'ROLE & BUSINESS PLACEHOLDER', placeholder: true },
-  { quote: 'Add permissioned feedback that helps a prospective client understand what makes your approach useful and trustworthy.', name: 'CLIENT NAME PLACEHOLDER', role: 'ROLE & BUSINESS PLACEHOLDER', placeholder: true },
+  {
+    quote: 'Madhu helped us bring clarity to our marketing. Before working with her, we were running ads without direction and not seeing results. She rebuilt our strategy, improved our landing pages, and helped us generate consistent, high-quality leads. What we appreciated most was her honesty and clear communication.',
+    name: 'Rani Shah',
+    image: '/testimonials/rani-shah.jpg',
+    imageAlt: 'Portrait of Rani Shah',
+    width: 123,
+    height: 138,
+  },
+  {
+    quote: 'Working with Madhu felt like having a marketing partner, not an agency. She took time to understand our business, refined our offer, and built a lead generation system that actually works. We now know where our leads come from and how to scale confidently.',
+    name: 'Radha Thakur',
+    image: '/testimonials/radha-thakur.jpg',
+    imageAlt: 'Portrait of Radha Thakur',
+    width: 202,
+    height: 156,
+  },
 ];
